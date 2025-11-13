@@ -1,11 +1,4 @@
 services:
-  # Base de datos PostgreSQL - CORREGIDO
-  - type: database
-    name: biblioteca-db
-    databaseName: biblioteca
-    user: admin
-    plan: free
-
   # Servicio Personas
   - type: web
     name: personas-service
@@ -14,10 +7,6 @@ services:
       dockerfile: ../Personas/Dockerfile
       context: ../Personas
     envVars:
-      - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: biblioteca-db
-          property: connectionString
       - key: SPRING_JPA_HIBERNATE_DDL_AUTO
         value: update
       - key: SERVER_PORT
@@ -32,10 +21,6 @@ services:
       dockerfile: ../BibliotecaFinalPracticaBackend/Dockerfile
       context: ../BibliotecaFinalPracticaBackend
     envVars:
-      - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: biblioteca-db
-          property: connectionString
       - key: PERSONAS_SERVICE_URL
         fromService:
           name: personas-service
