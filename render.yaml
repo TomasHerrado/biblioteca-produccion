@@ -1,9 +1,10 @@
 services:
-  # Base de datos PostgreSQL
-  - type: postgres
+  # Base de datos PostgreSQL - CORREGIDO
+  - type: database
     name: biblioteca-db
     databaseName: biblioteca
     user: admin
+    plan: free
 
   # Servicio Personas
   - type: web
@@ -21,6 +22,7 @@ services:
         value: update
       - key: SERVER_PORT
         value: 10000
+    plan: free
 
   # Servicio Biblioteca
   - type: web
@@ -41,6 +43,7 @@ services:
           property: host
       - key: SERVER_PORT
         value: 10000
+    plan: free
 
   # Frontend
   - type: web
@@ -49,3 +52,4 @@ services:
     docker:
       dockerfile: ../BibliotenaFinalPracticaFrontend/Dockerfile
       context: ../BibliotenaFinalPracticaFrontend
+    plan: free
