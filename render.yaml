@@ -1,0 +1,51 @@
+services:
+  # Base de datos PostgreSQL
+  - type: postgres
+    name: biblioteca-db
+    databaseName: biblioteca
+    user: admin
+
+  # Servicio Personas
+  - type: web
+    name: personas-service
+    env: docker
+    docker:
+      dockerfile: ../Personas/Dockerfile
+      context: ../Personas
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: biblioteca-db
+          property: connectionString
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: SERVER_PORT
+        value: 10000
+
+  # Servicio Biblioteca
+  - type: web
+    name: biblioteca-service
+    env: docker
+    docker:
+      dockerfile: ../BibliotecaFinalPracticaBackend/Dockerfile
+      context: ../BibliotecaFinalPracticaBackend
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: biblioteca-db
+          property: connectionString
+      - key: PERSONAS_SERVICE_URL
+        fromService:
+          name: personas-service
+          type: web
+          property: host
+      - key: SERVER_PORT
+        value: 10000
+
+  # Frontend
+  - type: web
+    name: biblioteca-frontend
+    env: docker
+    docker:
+      dockerfile: ../BibliotenaFinalPracticaFrontend/Dockerfile
+      context: ../BibliotenaFinalPracticaFrontend
